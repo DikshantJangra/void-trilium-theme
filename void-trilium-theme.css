@@ -1,0 +1,722 @@
+/* ============================================================
+   VOID — Pure Black Theme for TriliumNext
+   by dikshantjangra (rebuilt complete)
+
+   HOW TO INSTALL:
+   1. Create a new note → set type to "Code" → language "CSS"
+   2. Add label:  #appTheme=void
+   3. Paste this entire file as the note's content
+   4. Go to Options → Appearance → select "void"
+   5. Press Ctrl+R to reload
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap');
+
+
+/* ══════════════════════════════════════════════════════════
+   1. CSS VARIABLES  (the right way — TriliumNext-aware)
+   ══════════════════════════════════════════════════════════ */
+:root {
+  /* Tell Trilium this is a dark theme */
+  --theme-style: dark;
+
+  /* ── Fonts ── */
+  --main-font-family:       "Inter", "SF Pro Display", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --main-font-size:         normal;
+  --tree-font-family:       "Inter", "SF Pro Display", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --tree-font-size:         normal;
+  --detail-font-family:     "Inter", "SF Pro Display", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --detail-font-size:       normal;
+  --monospace-font-family:  "JetBrains Mono", "Fira Code", "Cascadia Code", "Consolas", monospace;
+  --monospace-font-size:    normal;
+
+  /* ── Core colours ── */
+  --main-background-color:          #000000;
+  --main-text-color:                #ffffff;
+  --main-border-color:              #222222;
+
+  --accented-background-color:      #0a0a0a;
+  --more-accented-background-color: #141414;
+
+  /* ── Header / top bar ── */
+  --header-background-color:        #000000;
+
+  /* ── Left / launcher pane ── */
+  --launcher-pane-background-color:      #000000;
+  --left-pane-background-color:          #000000;
+  --left-pane-text-color:                #ffffff;
+
+  /* ── Buttons ── */
+  --button-background-color:         #111111;
+  --button-disabled-background-color:#0a0a0a;
+  --button-border-color:             #2a2a2a;
+  --button-text-color:               #cccccc;
+  --button-border-radius:            4px;
+  --button-disabled-text-color:      #444444;
+
+  --primary-button-background-color: #1a1a1a;
+  --primary-button-text-color:       #ffffff;
+  --primary-button-border-color:     #333333;
+
+  /* ── Text variants ── */
+  --muted-text-color:   #666666;
+  --link-color:         #aaaaaa;
+
+  /* ── Inputs ── */
+  --input-text-color:       #ffffff;
+  --input-background-color: #0d0d0d;
+
+  /* ── Tree items (hover / active) ── */
+  --hover-item-text-color:       #ffffff;
+  --hover-item-background-color: #111111;
+  --hover-item-border-color:     #2a2a2a;
+
+  --active-item-text-color:       #ffffff;
+  --active-item-background-color: #1a1a1a;
+  --active-item-border-color:     #333333;
+
+  --selected-item-background-color: #1a1a1a;
+  --selected-item-text-color:       #ffffff;
+
+  /* ── Dropdowns ── */
+  --dropdown-border-color:          #2a2a2a;
+  --dropdown-header-text-color:     #888888;
+
+  /* ── Modal / dialog ── */
+  --modal-background-color:         #000000;
+  --modal-backdrop-color:           rgba(0, 0, 0, 0.85);
+
+  /* ── Scrollbar ── */
+  --scrollbar-color:                #1e1e1e;
+
+  /* ── Tooltip ── */
+  --tooltip-background-color:       #111111;
+
+  /* ── Tab bar ── */
+  --tab-text-color:                 #888888;
+  --active-tab-text-color:          #ffffff;
+  --active-tab-background-color:    #1a1a1a;
+  --active-tab-hover-background-color: #222222;
+  --inactive-tab-background-color:  #000000;
+  --inactive-tab-hover-background-color: #0d0d0d;
+
+  /* ── Ribbon ── */
+  --ribbon-tab-font-size:           13px;
+
+  /* ── Misc ── */
+  --mermaid-theme:                  dark;
+}
+
+
+/* ══════════════════════════════════════════════════════════
+   2. GLOBAL BASE
+   ══════════════════════════════════════════════════════════ */
+html, body {
+  background: #000 !important;
+  color: #fff !important;
+  font-family: "Inter", "SF Pro Display", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif !important;
+  -webkit-font-smoothing: antialiased !important;
+  -moz-osx-font-smoothing: grayscale !important;
+  letter-spacing: -0.01em;
+}
+
+/* ── Scrollbars (Webkit) ── */
+::-webkit-scrollbar { width: 5px; height: 5px; }
+::-webkit-scrollbar-track { background: #000; }
+::-webkit-scrollbar-thumb { background: #1e1e1e; border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: #333; }
+
+
+/* ══════════════════════════════════════════════════════════
+   3. LAUNCHER / LEFT SIDEBAR PANE
+   ══════════════════════════════════════════════════════════ */
+#launcher-pane,
+.launcher-pane,
+.launcher-col {
+  background: #000 !important;
+  border-right: none !important;
+}
+
+/* Launcher buttons / icons — invisible until hovered */
+.launcher-button,
+.launcher-button .bx,
+.global-menu-button {
+  color: #3a3a3a !important;
+  background: transparent !important;
+  border: none !important;
+  border-radius: 8px;
+  transition: color 0.15s ease, background 0.15s ease;
+}
+.launcher-button:hover,
+.launcher-button.active {
+  color: #fff !important;
+  background: rgba(255,255,255,0.07) !important;
+}
+
+/* Top-left "hamburger" / global menu */
+.global-menu-button:hover { background: rgba(255,255,255,0.07) !important; color: #fff !important; }
+
+
+/* ══════════════════════════════════════════════════════════
+   4. NOTE TREE (left panel)
+   ══════════════════════════════════════════════════════════ */
+#left-pane,
+.tree-wrapper,
+.fancytree-container {
+  background: #000 !important;
+  color: #fff !important;
+  border-right: none !important;
+}
+
+/* Tree rows — NO boxes until hovered */
+.fancytree-node .fancytree-title {
+  border: none !important;
+  background: transparent !important;
+  border-radius: 6px;
+  transition: background 0.15s ease;
+}
+.fancytree-node:hover .fancytree-title,
+.ui-fancytree .fancytree-node:hover {
+  background: rgba(255,255,255,0.05) !important;
+  border: none !important;
+}
+
+.fancytree-active .fancytree-title,
+.fancytree-focused .fancytree-title {
+  background: rgba(255,255,255,0.09) !important;
+  color: #fff !important;
+  border: none !important;
+}
+
+.fancytree-title { color: #c8c8c8 !important; }
+.fancytree-expander { color: #383838 !important; }
+.fancytree-icon { color: #484848 !important; }
+
+/* Note tree hover / selected via Trilium classes — no box borders */
+.tree-item-row {
+  border: none !important;
+  border-radius: 6px;
+  transition: background 0.15s ease;
+}
+.tree-item-row:hover {
+  background: rgba(255,255,255,0.05) !important;
+  border: none !important;
+}
+.tree-item-row.active,
+.tree-item-row.fancytree-active {
+  background: rgba(255,255,255,0.09) !important;
+  border: none !important;
+}
+
+
+/* ══════════════════════════════════════════════════════════
+   5. TOP BAR / TITLE BAR / TAB ROW
+   ══════════════════════════════════════════════════════════ */
+.title-bar-row,
+#title-bar,
+.tab-row-widget,
+.tab-row {
+  background: #000 !important;
+  border-bottom: none !important;
+}
+
+/* Note tabs — no borders until active */
+.note-tab {
+  background: transparent !important;
+  color: #444 !important;
+  border: none !important;
+  border-radius: 6px 6px 0 0;
+  transition: color 0.15s ease, background 0.15s ease;
+}
+.note-tab:hover {
+  background: rgba(255,255,255,0.04) !important;
+  color: #aaa !important;
+  border: none !important;
+}
+.note-tab.active,
+.note-tab.note-tab-active {
+  background: rgba(255,255,255,0.07) !important;
+  color: #fff !important;
+  border: none !important;
+}
+
+/* New-tab "+" button */
+.new-tab-button,
+.note-new-tab-button { color: #555 !important; }
+.new-tab-button:hover,
+.note-new-tab-button:hover { color: #fff !important; }
+
+/* Native title bar (Electron desktop) */
+body {
+  --native-titlebar-foreground: #ffffff;
+  --native-titlebar-background: #000000;
+}
+
+
+/* ══════════════════════════════════════════════════════════
+   6. NOTE EDITOR / CONTENT AREA
+   ══════════════════════════════════════════════════════════ */
+.note-detail,
+.note-detail-component,
+.note-detail-editable-text,
+#right-pane,
+.component {
+  background: #000 !important;
+  color: #ffffff !important;
+}
+
+/* Note title input */
+.note-title-widget input.note-title,
+.note-title-container input {
+  background: transparent !important;
+  color: #ffffff !important;
+  border: none !important;
+  border-bottom: none !important;
+  caret-color: #fff;
+  font-size: 1.8em !important;
+  font-weight: 600 !important;
+  letter-spacing: -0.02em !important;
+}
+
+/* ── CKEditor (rich text) ── */
+.ck-editor__editable,
+.ck.ck-editor__main > .ck-editor__editable,
+.ck.ck-editor__editable:not(.ck-editor__nested-editable) {
+  background: #000 !important;
+  color: #f0f0f0 !important;
+  caret-color: #fff;
+  line-height: 1.75 !important;
+  font-size: 15px !important;
+}
+
+/* CKEditor toolbar */
+.ck.ck-toolbar,
+.ck.ck-toolbar__separator { background: #0a0a0a !important; border-color: #1a1a1a !important; }
+.ck.ck-button { color: #888 !important; }
+.ck.ck-button:hover,
+.ck.ck-button.ck-on { background: #1a1a1a !important; color: #fff !important; }
+.ck.ck-button:focus { box-shadow: none !important; border-color: #333 !important; }
+
+/* CKEditor dropdowns / balloons */
+.ck.ck-dropdown__panel,
+.ck.ck-balloon-panel {
+  background: #0a0a0a !important;
+  border: 1px solid #2a2a2a !important;
+  color: #fff !important;
+}
+
+/* CKEditor variables (internal) */
+.ck-content {
+  --ck-color-base-background:       #000000;
+  --ck-color-base-foreground:       #f0f0f0;
+  --ck-color-base-border:           #1a1a1a;
+  --ck-color-focus-border:          #333333;
+  --ck-color-text:                  #f0f0f0;
+  --ck-color-shadow-drop:           rgba(0,0,0,0.5);
+  --ck-color-button-default-background:    #111111;
+  --ck-color-button-default-hover-background: #1a1a1a;
+  --ck-color-button-on-background:  #1a1a1a;
+  --ck-color-code-block-label-background: #0d0d0d;
+}
+
+/* All paragraph / body text in editor — force white */
+.ck-content p,
+.ck-content li,
+.ck-content span,
+.ck-content h1,
+.ck-content h2,
+.ck-content h3,
+.ck-content h4,
+.ck-content h5,
+.ck-content h6 {
+  color: #f0f0f0 !important;
+}
+
+/* Inline code */
+.ck-content code {
+  background: #0d0d0d !important;
+  color: #e0e0e0 !important;
+  border: 1px solid #1a1a1a !important;
+  border-radius: 3px;
+  padding: 0 4px;
+}
+
+/* Block code */
+.ck-content pre,
+.ck-content pre code,
+.note-detail pre,
+.note-detail code {
+  background: #0a0a0a !important;
+  color: #e0e0e0 !important;
+  border: 1px solid #1a1a1a !important;
+  border-radius: 4px;
+}
+
+/* Blockquote */
+.ck-content blockquote {
+  border-left: 3px solid #2a2a2a !important;
+  color: #888 !important;
+}
+
+/* Tables in editor */
+.ck-content .table table,
+.ck-content table {
+  border-collapse: collapse !important;
+}
+.ck-content .table td,
+.ck-content .table th,
+.ck-content td,
+.ck-content th {
+  border: 1px solid #2a2a2a !important;
+  color: #fff !important;
+}
+.ck-content .table th,
+.ck-content th { background: #0d0d0d !important; }
+
+
+/* ══════════════════════════════════════════════════════════
+   7. RIBBON (attribute panel below title)
+   ══════════════════════════════════════════════════════════ */
+.ribbon-container,
+.ribbon-widget,
+.ribbon-wrapper {
+  background: #000 !important;
+  border-top: none !important;
+  border-bottom: none !important;
+}
+
+.ribbon-tab,
+.ribbon-tab-title {
+  background: transparent !important;
+  color: #3a3a3a !important;
+  border: none !important;
+  border-radius: 4px;
+  transition: color 0.15s ease, background 0.15s ease;
+}
+.ribbon-tab:hover,
+.ribbon-tab-title:hover { color: #aaa !important; background: rgba(255,255,255,0.04) !important; }
+.ribbon-tab.active,
+.ribbon-tab-title.active { color: #fff !important; background: rgba(255,255,255,0.07) !important; }
+
+.ribbon-tab-content { background: #000 !important; }
+
+
+/* ══════════════════════════════════════════════════════════
+   8. STATUS BAR (bottom bar)
+   ══════════════════════════════════════════════════════════ */
+.status-bar,
+#status-bar,
+.status-bar-widget {
+  background: #000 !important;
+  color: #333 !important;
+  border-top: none !important;
+  font-size: 11px;
+  letter-spacing: 0.01em;
+}
+.status-bar a,
+.status-bar-widget a { color: #3a3a3a !important; }
+.status-bar a:hover { color: #888 !important; }
+
+
+/* ══════════════════════════════════════════════════════════
+   9. RIGHT PANE / SIDEBAR
+   ══════════════════════════════════════════════════════════ */
+#right-pane,
+.right-pane {
+  background: #000 !important;
+  border-left: none !important;
+  color: #ccc !important;
+}
+
+
+/* ══════════════════════════════════════════════════════════
+   10. BUTTONS & FORM CONTROLS
+   ══════════════════════════════════════════════════════════ */
+.btn,
+button:not(.ck-button) {
+  background: transparent !important;
+  color: #666 !important;
+  border: 1px solid transparent !important;
+  border-radius: 6px !important;
+  transition: color 0.15s ease, background 0.15s ease, border-color 0.15s ease;
+}
+.btn:hover,
+button:not(.ck-button):hover {
+  background: rgba(255,255,255,0.07) !important;
+  color: #fff !important;
+  border-color: #2a2a2a !important;
+}
+.btn-primary {
+  background: rgba(255,255,255,0.08) !important;
+  border-color: #333 !important;
+  color: #fff !important;
+}
+.btn-sm { font-size: 12px !important; }
+
+/* Inputs / select */
+input:not([type="checkbox"]):not([type="radio"]),
+textarea,
+select {
+  background: #0d0d0d !important;
+  color: #fff !important;
+  border: 1px solid #2a2a2a !important;
+  border-radius: 3px;
+}
+input::placeholder, textarea::placeholder { color: #444 !important; }
+input:focus, textarea:focus, select:focus {
+  border-color: #444 !important;
+  outline: none !important;
+  box-shadow: none !important;
+}
+
+
+/* ══════════════════════════════════════════════════════════
+   11. DROPDOWNS & CONTEXT MENUS
+   ══════════════════════════════════════════════════════════ */
+.dropdown-menu,
+.context-menu,
+.autocomplete-dropdown,
+.ck.ck-list {
+  background: #0a0a0a !important;
+  border: 1px solid #2a2a2a !important;
+  color: #ccc !important;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.8) !important;
+}
+.dropdown-item,
+.context-menu-item,
+.ck.ck-list__item { color: #ccc !important; }
+.dropdown-item:hover,
+.context-menu-item:hover,
+.ck.ck-list__item:hover .ck-button {
+  background: #1a1a1a !important;
+  color: #fff !important;
+}
+.dropdown-divider { border-color: #1a1a1a !important; }
+.dropdown-header { color: #555 !important; }
+
+
+/* ══════════════════════════════════════════════════════════
+   12. MODALS & DIALOGS
+   ══════════════════════════════════════════════════════════ */
+.modal-content,
+.modal-dialog .modal-content {
+  background: #000 !important;
+  border: 1px solid #2a2a2a !important;
+  color: #fff !important;
+}
+.modal-header {
+  background: #000 !important;
+  border-bottom: 1px solid #1a1a1a !important;
+}
+.modal-footer {
+  background: #000 !important;
+  border-top: 1px solid #1a1a1a !important;
+}
+.modal-backdrop { background: #000 !important; }
+
+/* Note detail modal / floating dialogs */
+.note-detail-dialog,
+.floating-note-detail {
+  background: #000 !important;
+  border: 1px solid #2a2a2a !important;
+}
+
+
+/* ══════════════════════════════════════════════════════════
+   13. TOOLTIPS
+   ══════════════════════════════════════════════════════════ */
+.tooltip-inner,
+.note-tooltip-content {
+  background: #111 !important;
+  color: #fff !important;
+  border: 1px solid #2a2a2a !important;
+  max-width: 300px;
+}
+.tooltip .arrow::before { border-top-color: #2a2a2a !important; }
+
+
+/* ══════════════════════════════════════════════════════════
+   14. BADGES, LABELS, TAGS
+   ══════════════════════════════════════════════════════════ */
+.badge,
+.label-group .badge { background: #1a1a1a !important; color: #aaa !important; border: 1px solid #2a2a2a !important; }
+
+.attribute-list,
+.attribute-value { color: #888 !important; }
+.attribute-name { color: #aaa !important; }
+
+
+/* ══════════════════════════════════════════════════════════
+   15. SEARCH & QUICK JUMP
+   ══════════════════════════════════════════════════════════ */
+.search-result-row:hover,
+.jump-to-row:hover { background: #111 !important; }
+.search-result-row.active,
+.jump-to-row.active { background: #1a1a1a !important; }
+
+/* Search highlight */
+mark,
+.highlighted-text { background: #2a2a2a !important; color: #fff !important; }
+
+
+/* ══════════════════════════════════════════════════════════
+   16. SPLIT VIEW GUTTER
+   ══════════════════════════════════════════════════════════ */
+.gutter,
+.gutter-horizontal,
+.gutter-vertical {
+  background: #0a0a0a !important;
+}
+.gutter:hover { background: #1a1a1a !important; }
+
+
+/* ══════════════════════════════════════════════════════════
+   17. CODEMIRROR (code notes)
+   ══════════════════════════════════════════════════════════ */
+.CodeMirror,
+.CodeMirror-scroll { background: #000 !important; color: #e0e0e0 !important; }
+.CodeMirror-gutters { background: #0a0a0a !important; border-right: 1px solid #1a1a1a !important; }
+.CodeMirror-linenumber { color: #3a3a3a !important; }
+.CodeMirror-cursor { border-left: 2px solid #fff !important; }
+.CodeMirror-selected { background: #1a1a1a !important; }
+.CodeMirror-activeline-background { background: #0a0a0a !important; }
+
+
+/* ══════════════════════════════════════════════════════════
+   18. TABLES (generic, outside editor)
+   ══════════════════════════════════════════════════════════ */
+table { border-collapse: collapse !important; }
+th, td { border: 1px solid #1a1a1a !important; padding: 6px 10px; color: #ddd !important; }
+th { background: #0a0a0a !important; color: #fff !important; }
+tr:hover td { background: #0a0a0a !important; }
+
+
+/* ══════════════════════════════════════════════════════════
+   19. LINKS
+   ══════════════════════════════════════════════════════════ */
+a { color: #aaa !important; }
+a:hover { color: #fff !important; text-decoration: underline; }
+
+
+/* ══════════════════════════════════════════════════════════
+   20. TEXT SELECTION
+   ══════════════════════════════════════════════════════════ */
+::selection { background: #2a2a2a !important; color: #fff !important; }
+
+
+/* ══════════════════════════════════════════════════════════
+   21. PROTECTED NOTE DIALOG / PASSWORD PROMPT
+   ══════════════════════════════════════════════════════════ */
+.protected-note-warning,
+.lock-wrapper { background: #0a0a0a !important; border: 1px solid #2a2a2a !important; color: #aaa !important; }
+
+
+/* ══════════════════════════════════════════════════════════
+   22. BREADCRUMBS
+   ══════════════════════════════════════════════════════════ */
+.breadcrumb-wrapper,
+.note-path-breadcrumbs { color: #555 !important; }
+.breadcrumb-wrapper a,
+.note-path-breadcrumbs a { color: #666 !important; }
+.breadcrumb-wrapper a:hover,
+.note-path-breadcrumbs a:hover { color: #ccc !important; }
+
+
+/* ══════════════════════════════════════════════════════════
+   23. NOTE TYPE PICKER / ICON SELECTOR
+   ══════════════════════════════════════════════════════════ */
+.note-type-chooser,
+.icon-list,
+.icon-list-item { background: #0a0a0a !important; color: #ccc !important; border-color: #2a2a2a !important; }
+.icon-list-item:hover { background: #1a1a1a !important; color: #fff !important; }
+
+
+/* ══════════════════════════════════════════════════════════
+   24. MERMAID DIAGRAMS (force dark background)
+   ══════════════════════════════════════════════════════════ */
+.mermaid svg { background: #000 !important; }
+
+
+/* ══════════════════════════════════════════════════════════
+   25. NOTE DETAIL — various note types
+   ══════════════════════════════════════════════════════════ */
+/* Image notes */
+.note-detail-image { background: #000 !important; }
+/* Web view */
+.note-detail-web-view { background: #000 !important; }
+/* Render note */
+.note-detail-render { background: #000 !important; color: #fff !important; }
+/* Relation map */
+.note-detail-relation-map { background: #000 !important; }
+
+
+
+/* ══════════════════════════════════════════════════════════
+   27. MISC CLEANUP
+   ══════════════════════════════════════════════════════════ */
+hr { border-color: #111 !important; }
+.list-group-item { background: #000 !important; color: #aaa !important; border-color: transparent !important; }
+.list-group-item:hover { background: rgba(255,255,255,0.04) !important; color: #fff !important; }
+.alert { background: #0a0a0a !important; border-color: #1a1a1a !important; color: #ccc !important; }
+.card { background: #0a0a0a !important; border-color: #111 !important; color: #fff !important; }
+.card-header { background: #0d0d0d !important; border-color: #111 !important; }
+.progress { background: #0a0a0a !important; }
+.progress-bar { background: #2a2a2a !important; }
+.nav-link { color: #444 !important; transition: color 0.15s ease; }
+.nav-link:hover,
+.nav-link.active { color: #fff !important; }
+
+/* ══════════════════════════════════════════════════════════
+   28. POLISH — transitions, invisible gutter, no stray borders
+   ══════════════════════════════════════════════════════════ */
+
+/* Smooth all interactive elements */
+* { transition-property: background, color, border-color, opacity;
+    transition-duration: 0.15s;
+    transition-timing-function: ease; }
+
+/* Gutter between panes — invisible, just a resize handle */
+.gutter,
+.gutter-horizontal,
+.gutter-vertical {
+  background: transparent !important;
+  cursor: col-resize;
+}
+.gutter:hover {
+  background: rgba(255,255,255,0.04) !important;
+}
+
+/* Kill any residual box-shadows that look dated */
+* { box-shadow: none !important; }
+.dropdown-menu,
+.context-menu,
+.modal-content,
+.ck.ck-balloon-panel {
+  box-shadow: 0 8px 32px rgba(0,0,0,0.9) !important;
+}
+
+/* Ensure all note body text is pure white */
+.note-detail *,
+.ck-editor__editable *:not(code):not(pre) {
+  color: inherit;
+}
+.ck-editor__editable {
+  color: #f0f0f0 !important;
+}
+
+/* Breadcrumbs — very subtle, barely visible */
+.breadcrumb-wrapper,
+.note-path-breadcrumbs { color: #2a2a2a !important; font-size: 11px; }
+.breadcrumb-wrapper a,
+.note-path-breadcrumbs a { color: #2e2e2e !important; }
+.breadcrumb-wrapper a:hover,
+.note-path-breadcrumbs a:hover { color: #888 !important; }
+
+/* Horizontal layout — no borders */
+@media (max-width: 991px) {
+  #launcher-pane {
+    background: #000 !important;
+    border-right: none !important;
+    border-bottom: none !important;
+  }
+}
